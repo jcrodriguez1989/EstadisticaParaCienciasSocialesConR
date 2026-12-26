@@ -174,6 +174,7 @@ div.csl-indent {
 <ul>
 <li class="chapter" data-level="" data-path="presentacion.html"><a href="presentacion.html#recorridos-posibles"><i class="fa fa-check"></i>Recorridos posibles</a></li>
 <li class="chapter" data-level="" data-path="presentacion.html"><a href="presentacion.html#como-citar"><i class="fa fa-check"></i>Cómo citar este manual</a></li>
+<li class="chapter" data-level="" data-path="presentacion.html"><a href="presentacion.html#licencia"><i class="fa fa-check"></i>Licencia</a></li>
 </ul></li>
 <li class="chapter" data-level="" data-path="introduccion.html"><a href="introduccion.html"><i class="fa fa-check"></i>Introducción</a></li>
 <li class="chapter" data-level="" data-path="antes-de-empezar.html"><a href="antes-de-empezar.html"><i class="fa fa-check"></i>Antes de empezar</a>
@@ -745,8 +746,8 @@ Este objeto es un número, lo que puede saberse si se pregunta de qué clase es 
 <p>Como puede verse, una vez que los objetos han sido creados, RStudio ofrece el autocompletado, eso vale también para comandos, por lo que no hace falta recordar con precisión el nombre de cada uno, se empieza a escribirlo y RStudio lo sugiere.</p>
 <p>Si se quiere que la secuencia tenga saltos de magnitud diferente a 1, el comando es <code>seq</code>, cuyos argumentos son: los números inicial y final de la secuencia y la amplitud del salto de cada valor al siguiente. Para ir del 1 al 10 de a 0.50:</p>
 <div class="sourceCode" id="cb64"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb64-1"><a href="antes-de-empezar.html#cb64-1" tabindex="-1"></a><span class="fu">seq</span>(<span class="dv">1</span>, <span class="dv">10</span>, .<span class="dv">5</span>)</span></code></pre></div>
-<pre><code>##  [1]  1.0  1.5  2.0  2.5  3.0  3.5  4.0  4.5  5.0  5.5  6.0  6.5  7.0  7.5  8.0
-## [16]  8.5  9.0  9.5 10.0</code></pre>
+<pre><code>##  [1]  1.0  1.5  2.0  2.5  3.0  3.5  4.0  4.5  5.0  5.5  6.0  6.5
+## [13]  7.0  7.5  8.0  8.5  9.0  9.5 10.0</code></pre>
 <p>En este ejemplo, no creamos ningún objeto, solo solicitamos la secuencia para verla. El [16] que está debajo del [1] indica que el valor 8.5 ocupa el lugar 16 de la secuencia.</p>
 <p>El comando <code>rep</code>, repite un valor las veces que se solicite, repetir el valor 4, siete veces es:</p>
 <div class="sourceCode" id="cb66"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb66-1"><a href="antes-de-empezar.html#cb66-1" tabindex="-1"></a><span class="fu">rep</span>(<span class="dv">4</span>, <span class="dv">7</span>)</span></code></pre></div>
@@ -756,8 +757,8 @@ Este objeto es un número, lo que puede saberse si se pregunta de qué clase es 
 <pre><code>## [1] &quot;perro&quot; &quot;perro&quot; &quot;perro&quot;</code></pre>
 <p>Estas maneras de generar secuencias pueden combinarse:</p>
 <div class="sourceCode" id="cb70"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb70-1"><a href="antes-de-empezar.html#cb70-1" tabindex="-1"></a><span class="fu">c</span>(<span class="dv">1</span><span class="sc">:</span><span class="dv">5</span>, <span class="fu">seq</span>(<span class="dv">1</span>, <span class="dv">7</span>, .<span class="dv">8</span>), <span class="fu">rep</span>(<span class="dv">65</span>, <span class="dv">4</span>))</span></code></pre></div>
-<pre><code>##  [1]  1.0  2.0  3.0  4.0  5.0  1.0  1.8  2.6  3.4  4.2  5.0  5.8  6.6 65.0 65.0
-## [16] 65.0 65.0</code></pre>
+<pre><code>##  [1]  1.0  2.0  3.0  4.0  5.0  1.0  1.8  2.6  3.4  4.2  5.0  5.8
+## [13]  6.6 65.0 65.0 65.0 65.0</code></pre>
 <p>Notemos que hay un decimal (cero) en los enteros, eso es porque los números que componen el vector fueron interpretados como valores reales y no como enteros, como sucedió en el ejemplo anterior. Con que haya un solo número decimal, todos los componentes del vector son tratados como tales, a los enteros les corresponderá parte decimal igual a cero. Un vector siempre contiene elementos de la misma clase.</p>
 <p>Una clase de vector frecuente cuando se trata con variables cualitativas es el “factor”, que está constituido por números que corresponden a etiquetas de valor. Por ejemplo, se define un vector como los códigos 1 y 2 para personas pertenecientes a los grupos experimental y control respectivamente y pedimos que se muestre:</p>
 <div class="sourceCode" id="cb72"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb72-1"><a href="antes-de-empezar.html#cb72-1" tabindex="-1"></a>grupo <span class="ot">&lt;-</span> <span class="fu">c</span>(<span class="dv">1</span>, <span class="dv">2</span>)</span>
@@ -821,10 +822,11 @@ Este objeto es un número, lo que puede saberse si se pregunta de qué clase es 
 <pre><code>## [1] &quot;experimental&quot; &quot;control&quot;</code></pre>
 <p>Mientras que los valores:</p>
 <div class="sourceCode" id="cb108"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb108-1"><a href="antes-de-empezar.html#cb108-1" tabindex="-1"></a>pertenencia</span></code></pre></div>
-<pre><code>##  [1] experimental experimental experimental experimental experimental
-##  [6] experimental experimental experimental experimental experimental
-## [11] control      control      control      control      control     
-## [16] control      control      control      control      control     
+<pre><code>##  [1] experimental experimental experimental experimental
+##  [5] experimental experimental experimental experimental
+##  [9] experimental experimental control      control     
+## [13] control      control      control      control     
+## [17] control      control      control      control     
 ## Levels: experimental control</code></pre>
 <p>La longitud del vector es:</p>
 <div class="sourceCode" id="cb110"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb110-1"><a href="antes-de-empezar.html#cb110-1" tabindex="-1"></a><span class="fu">length</span>(pertenencia)</span></code></pre></div>
@@ -869,8 +871,8 @@ La misma vista puede lograrse con el comando:</p>
 ##  [1]  1  2  3  4  5  6  7  8  9 10</code></pre>
 <p>Los nombres (names) son las denominaciones de las columnas (las variables), la clase es lo que solicitamos antes y row.names son los nombres de las filas, que por defecto coloca numerada consecutivamente. Cada uno de esos atributos está precedido por un signo pesos, ese es el modo de acceder a cada uno de ellos. Por ejemplo, para ver el vector que representa el sexo, pedimos:</p>
 <div class="sourceCode" id="cb122"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb122-1"><a href="antes-de-empezar.html#cb122-1" tabindex="-1"></a>sexo_edad_estudiantes<span class="sc">$</span>sexo</span></code></pre></div>
-<pre><code>##  [1] varones varones varones varones varones varones varones mujeres mujeres
-## [10] mujeres
+<pre><code>##  [1] varones varones varones varones varones varones varones
+##  [8] mujeres mujeres mujeres
 ## Levels: varones mujeres</code></pre>
 <p>El signo pesos separa el nombre de la matriz de datos del nombre de la variable: df$x quiere decir, la variable “x”, perteneciente a la matriz “df”.<br />
 Los números entre corchetes (el [1] y [9] en este ejemplo) indican el número del primer elemento de esa fila. Podemos preguntar de qué clase es este vector:</p>
