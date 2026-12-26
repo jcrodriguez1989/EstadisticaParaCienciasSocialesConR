@@ -1,24 +1,24 @@
 <!DOCTYPE html>
-<html lang="" xml:lang="">
+<html lang="es-AR" xml:lang="es-AR">
 <head>
 
   <meta charset="utf-8" />
   <meta http-equiv="X-UA-Compatible" content="IE=edge" />
   <title>Capítulo 5 Relación entre variables: el análisis | Un Recorrido por los Métodos Cuantitativos en Ciencias Sociales a bordo de R</title>
-  <meta name="description" content="Capítulo 5 Relación entre variables: el análisis | Un Recorrido por los Métodos Cuantitativos en Ciencias Sociales a bordo de R" />
+  <meta name="description" content="Manual de estadística para Ciencias Sociales con R: descripción de datos, muestreo, probabilidad, estimación y pruebas de hipótesis, con ejemplos y código." />
   <meta name="generator" content="bookdown 0.43 and GitBook 2.6.7" />
 
   <meta property="og:title" content="Capítulo 5 Relación entre variables: el análisis | Un Recorrido por los Métodos Cuantitativos en Ciencias Sociales a bordo de R" />
   <meta property="og:type" content="book" />
-  <meta property="og:image" content="/imagenes/cover.jpg" />
-  
+  <meta property="og:image" content="https://estadisticaparacienciassociales.netlify.app/imagenes/cover.jpg" />
+  <meta property="og:description" content="Manual de estadística para Ciencias Sociales con R: descripción de datos, muestreo, probabilidad, estimación y pruebas de hipótesis, con ejemplos y código." />
   <meta name="github-repo" content="ebologna/EstadisticaParaCienciasSocialesConR" />
 
   <meta name="twitter:card" content="summary" />
   <meta name="twitter:title" content="Capítulo 5 Relación entre variables: el análisis | Un Recorrido por los Métodos Cuantitativos en Ciencias Sociales a bordo de R" />
   
-  
-  <meta name="twitter:image" content="/imagenes/cover.jpg" />
+  <meta name="twitter:description" content="Manual de estadística para Ciencias Sociales con R: descripción de datos, muestreo, probabilidad, estimación y pruebas de hipótesis, con ejemplos y código." />
+  <meta name="twitter:image" content="https://estadisticaparacienciassociales.netlify.app/imagenes/cover.jpg" />
 
 <meta name="author" content="Eduardo Bologna" />
 
@@ -30,7 +30,7 @@
   
   
 <link rel="prev" href="relación-entre-variables-los-fundamentos.html"/>
-<link rel="next" href="obtención-de-la-muestra.html"/>
+<link rel="next" href="obtencion-de-la-muestra.html"/>
 <script src="libs/jquery-3.6.0/jquery-3.6.0.min.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/fuse.js@6.4.6/dist/fuse.min.js"></script>
 <link href="libs/gitbook-2.6.7/css/style.css" rel="stylesheet" />
@@ -56,8 +56,9 @@
 
 
 <style type="text/css">
+html { -webkit-text-size-adjust: 100%; }
 pre > code.sourceCode { white-space: pre; position: relative; }
-pre > code.sourceCode > span { line-height: 1.25; }
+pre > code.sourceCode > span { display: inline-block; line-height: 1.25; }
 pre > code.sourceCode > span:empty { height: 1.2em; }
 .sourceCode { overflow: visible; }
 code.sourceCode > span { color: inherit; text-decoration: inherit; }
@@ -67,7 +68,7 @@ div.sourceCode { overflow: auto; }
 }
 @media print {
 pre > code.sourceCode { white-space: pre-wrap; }
-pre > code.sourceCode > span { display: inline-block; text-indent: -5em; padding-left: 5em; }
+pre > code.sourceCode > span { text-indent: -5em; padding-left: 5em; }
 }
 pre.numberSource code
   { counter-reset: source-line 0; }
@@ -129,7 +130,6 @@ code span.wa { color: #60a0b0; font-weight: bold; font-style: italic; } /* Warni
 div.csl-bib-body { }
 div.csl-entry {
   clear: both;
-  margin-bottom: 0em;
 }
 .hanging div.csl-entry {
   margin-left:2em;
@@ -170,11 +170,12 @@ div.csl-indent {
 <li class="chapter" data-level="" data-path=""><a href="#edici%C3%B3n-en-bookdown"><i class="fa fa-check"></i>Edición en bookdown</a></li>
 <li class="chapter" data-level="" data-path=""><a href="#revisi%C3%B3n-de-lenguaje-incluyente"><i class="fa fa-check"></i>Revisión de lenguaje incluyente</a></li>
 </ul></li>
-<li class="chapter" data-level="" data-path=""><a href="#presentaci%C3%B3n"><i class="fa fa-check"></i>Presentación</a>
+<li class="chapter" data-level="" data-path="presentacion.html"><a href="presentacion.html"><i class="fa fa-check"></i>Presentación</a>
 <ul>
-<li class="chapter" data-level="" data-path="presentación.html"><a href="presentación.html"><i class="fa fa-check"></i>Recorridos posibles</a></li>
+<li class="chapter" data-level="" data-path="presentacion.html"><a href="presentacion.html#recorridos-posibles"><i class="fa fa-check"></i>Recorridos posibles</a></li>
+<li class="chapter" data-level="" data-path="presentacion.html"><a href="presentacion.html#como-citar"><i class="fa fa-check"></i>Cómo citar este manual</a></li>
 </ul></li>
-<li class="chapter" data-level="" data-path=""><a href="#introducci%C3%B3n"><i class="fa fa-check"></i>Introducción</a></li>
+<li class="chapter" data-level="" data-path="introduccion.html"><a href="introduccion.html"><i class="fa fa-check"></i>Introducción</a></li>
 <li class="chapter" data-level="" data-path="antes-de-empezar.html"><a href="antes-de-empezar.html"><i class="fa fa-check"></i>Antes de empezar</a>
 <ul>
 <li class="chapter" data-level="" data-path="antes-de-empezar.html"><a href="antes-de-empezar.html#materiales"><i class="fa fa-check"></i>Materiales</a>
@@ -196,11 +197,12 @@ div.csl-indent {
 </ul></li>
 </ul></li>
 <li class="part"><span><b>I Estadística Descriptiva</b></span></li>
-<li class="chapter" data-level="1" data-path="06-capitulo5.html"><a href="#los-datos-estad%C3%ADsticos"><i class="fa fa-check"></i><b>1</b> Los datos estadísticos</a>
+<li class="chapter" data-level="" data-path=""><a href="#estad%C3%ADstica-descriptiva"><i class="fa fa-check"></i>Estadística Descriptiva</a></li>
+<li class="chapter" data-level="1" data-path="los-datos-estadisticos.html"><a href="los-datos-estadisticos.html"><i class="fa fa-check"></i><b>1</b> Los datos estadísticos</a>
 <ul>
 <li class="chapter" data-level="1.1" data-path="06-capitulo5.html"><a href="#la-selecci%C3%B3n-de-la-informaci%C3%B3n-pertinente"><i class="fa fa-check"></i><b>1.1</b> La selección de la información pertinente</a></li>
-<li class="chapter" data-level="1.2" data-path="los-datos-estadísticos.html"><a href="los-datos-estadísticos.html"><i class="fa fa-check"></i><b>1.2</b> Las entidades</a></li>
-<li class="chapter" data-level="1.3" data-path="los-datos-estadísticos.html"><a href="los-datos-estadísticos.html#las-variables"><i class="fa fa-check"></i><b>1.3</b> Las variables</a></li>
+<li class="chapter" data-level="1.2" data-path="los-datos-estadisticos.html"><a href="los-datos-estadisticos.html#las-entidades"><i class="fa fa-check"></i><b>1.2</b> Las entidades</a></li>
+<li class="chapter" data-level="1.3" data-path="los-datos-estadisticos.html"><a href="los-datos-estadisticos.html#las-variables"><i class="fa fa-check"></i><b>1.3</b> Las variables</a></li>
 <li class="chapter" data-level="1.4" data-path="06-capitulo5.html"><a href="#las-categor%C3%ADas"><i class="fa fa-check"></i><b>1.4</b> Las categorías</a>
 <ul>
 <li class="chapter" data-level="1.4.1" data-path="06-capitulo5.html"><a href="#requisitos-de-las-categor%C3%ADas"><i class="fa fa-check"></i><b>1.4.1</b> Requisitos de las categorías</a></li>
@@ -211,10 +213,10 @@ div.csl-indent {
 <li class="chapter" data-level="1.6.1" data-path="06-capitulo5.html"><a href="#niveles-de-medici%C3%B3n"><i class="fa fa-check"></i><b>1.6.1</b> Niveles de medición</a></li>
 </ul></li>
 <li class="chapter" data-level="1.7" data-path="06-capitulo5.html"><a href="#resumen-de-los-niveles-de-medici%C3%B3n"><i class="fa fa-check"></i><b>1.7</b> Resumen de los niveles de medición</a></li>
-<li class="chapter" data-level="1.8" data-path="los-datos-estadísticos.html"><a href="los-datos-estadísticos.html#hacerlo-en-r"><i class="fa fa-check"></i><b>1.8</b> Hacerlo en R</a>
+<li class="chapter" data-level="1.8" data-path="los-datos-estadisticos.html"><a href="los-datos-estadisticos.html#hacerlo-en-r"><i class="fa fa-check"></i><b>1.8</b> Hacerlo en R</a>
 <ul>
-<li class="chapter" data-level="1.8.1" data-path="los-datos-estadísticos.html"><a href="los-datos-estadísticos.html#lectura-de-la-base"><i class="fa fa-check"></i><b>1.8.1</b> Lectura de la base</a></li>
-<li class="chapter" data-level="1.8.2" data-path="los-datos-estadísticos.html"><a href="los-datos-estadísticos.html#las-variables-1"><i class="fa fa-check"></i><b>1.8.2</b> Las variables</a></li>
+<li class="chapter" data-level="1.8.1" data-path="los-datos-estadisticos.html"><a href="los-datos-estadisticos.html#lectura-de-la-base"><i class="fa fa-check"></i><b>1.8.1</b> Lectura de la base</a></li>
+<li class="chapter" data-level="1.8.2" data-path="los-datos-estadisticos.html"><a href="los-datos-estadisticos.html#las-variables-1"><i class="fa fa-check"></i><b>1.8.2</b> Las variables</a></li>
 <li class="chapter" data-level="1.8.3" data-path="06-capitulo5.html"><a href="#los-niveles-de-medici%C3%B3n-en-r"><i class="fa fa-check"></i><b>1.8.3</b> Los niveles de medición en R</a></li>
 </ul></li>
 </ul></li>
@@ -231,7 +233,7 @@ div.csl-indent {
 <li class="chapter" data-level="2.4" data-path="distribuciones-de-frecuencia.html"><a href="distribuciones-de-frecuencia.html#hacerlo-en-r-1"><i class="fa fa-check"></i><b>2.4</b> Hacerlo en R</a>
 <ul>
 <li class="chapter" data-level="2.4.1" data-path="distribuciones-de-frecuencia.html"><a href="distribuciones-de-frecuencia.html#tablas-univariadas"><i class="fa fa-check"></i><b>2.4.1</b> Tablas univariadas</a></li>
-<li class="chapter" data-level="2.4.2" data-path="06-capitulo5.html"><a href="#recategorizaci%C3%B3n-1"><i class="fa fa-check"></i><b>2.4.2</b> Recategorización</a></li>
+<li class="chapter" data-level="2.4.2" data-path="06-capitulo5.html"><a href="#c%C3%B3mo-recategorizar"><i class="fa fa-check"></i><b>2.4.2</b> Cómo recategorizar</a></li>
 <li class="chapter" data-level="2.4.3" data-path="06-capitulo5.html"><a href="#representaciones-gr%C3%A1ficas"><i class="fa fa-check"></i><b>2.4.3</b> Representaciones gráficas</a></li>
 </ul></li>
 </ul></li>
@@ -316,34 +318,34 @@ div.csl-indent {
 </ul></li>
 </ul></li>
 <li class="part"><span><b>II De la descripción a la inferencia</b></span></li>
-<li class="chapter" data-level="6" data-path="06-capitulo5.html"><a href="#obtenci%C3%B3n-de-la-muestra"><i class="fa fa-check"></i><b>6</b> Obtención de la muestra</a>
+<li class="chapter" data-level="6" data-path="obtencion-de-la-muestra.html"><a href="obtencion-de-la-muestra.html"><i class="fa fa-check"></i><b>6</b> Obtención de la muestra</a>
 <ul>
 <li class="chapter" data-level="6.1" data-path="06-capitulo5.html"><a href="#poblaci%C3%B3n"><i class="fa fa-check"></i><b>6.1</b> Población</a>
 <ul>
-<li class="chapter" data-level="6.1.1" data-path="obtención-de-la-muestra.html"><a href="obtención-de-la-muestra.html"><i class="fa fa-check"></i><b>6.1.1</b> Muestra</a></li>
+<li class="chapter" data-level="6.1.1" data-path="obtencion-de-la-muestra.html"><a href="obtencion-de-la-muestra.html#muestra"><i class="fa fa-check"></i><b>6.1.1</b> Muestra</a></li>
 </ul></li>
 <li class="chapter" data-level="6.2" data-path="06-capitulo5.html"><a href="#muestreos-probabil%C3%ADsticos"><i class="fa fa-check"></i><b>6.2</b> Muestreos probabilísticos</a>
 <ul>
-<li class="chapter" data-level="6.2.1" data-path="obtención-de-la-muestra.html"><a href="obtención-de-la-muestra.html#muestreo-irrestricto-aleatorio-o-aleatorio-simple"><i class="fa fa-check"></i><b>6.2.1</b> Muestreo irrestricto aleatorio o aleatorio simple</a></li>
+<li class="chapter" data-level="6.2.1" data-path="obtencion-de-la-muestra.html"><a href="obtencion-de-la-muestra.html#muestreo-irrestricto-aleatorio-o-aleatorio-simple"><i class="fa fa-check"></i><b>6.2.1</b> Muestreo irrestricto aleatorio o aleatorio simple</a></li>
 <li class="chapter" data-level="6.2.2" data-path="06-capitulo5.html"><a href="#muestreo-sistem%C3%A1tico"><i class="fa fa-check"></i><b>6.2.2</b> Muestreo sistemático</a></li>
-<li class="chapter" data-level="6.2.3" data-path="obtención-de-la-muestra.html"><a href="obtención-de-la-muestra.html#muestreo-estratificado"><i class="fa fa-check"></i><b>6.2.3</b> Muestreo estratificado</a></li>
-<li class="chapter" data-level="6.2.4" data-path="obtención-de-la-muestra.html"><a href="obtención-de-la-muestra.html#muestreo-por-conglomerados"><i class="fa fa-check"></i><b>6.2.4</b> Muestreo por conglomerados</a></li>
+<li class="chapter" data-level="6.2.3" data-path="obtencion-de-la-muestra.html"><a href="obtencion-de-la-muestra.html#muestreo-estratificado"><i class="fa fa-check"></i><b>6.2.3</b> Muestreo estratificado</a></li>
+<li class="chapter" data-level="6.2.4" data-path="obtencion-de-la-muestra.html"><a href="obtencion-de-la-muestra.html#muestreo-por-conglomerados"><i class="fa fa-check"></i><b>6.2.4</b> Muestreo por conglomerados</a></li>
 <li class="chapter" data-level="6.2.5" data-path="06-capitulo5.html"><a href="#m%C3%A9todo-de-kish"><i class="fa fa-check"></i><b>6.2.5</b> Método de Kish</a></li>
 <li class="chapter" data-level="6.2.6" data-path="06-capitulo5.html"><a href="#uso-combinado-de-t%C3%A9cnicas-de-muestreo"><i class="fa fa-check"></i><b>6.2.6</b> Uso combinado de técnicas de muestreo</a></li>
-<li class="chapter" data-level="6.2.7" data-path="obtención-de-la-muestra.html"><a href="obtención-de-la-muestra.html#muestreo-de-panel"><i class="fa fa-check"></i><b>6.2.7</b> Muestreo de panel</a></li>
+<li class="chapter" data-level="6.2.7" data-path="obtencion-de-la-muestra.html"><a href="obtencion-de-la-muestra.html#muestreo-de-panel"><i class="fa fa-check"></i><b>6.2.7</b> Muestreo de panel</a></li>
 </ul></li>
 <li class="chapter" data-level="6.3" data-path="06-capitulo5.html"><a href="#muestreos-no-probabil%C3%ADsticos"><i class="fa fa-check"></i><b>6.3</b> Muestreos no probabilísticos</a>
 <ul>
-<li class="chapter" data-level="6.3.1" data-path="obtención-de-la-muestra.html"><a href="obtención-de-la-muestra.html#muestreo-por-cuotas"><i class="fa fa-check"></i><b>6.3.1</b> Muestreo por cuotas</a></li>
-<li class="chapter" data-level="6.3.2" data-path="obtención-de-la-muestra.html"><a href="obtención-de-la-muestra.html#muestreo-de-juicio-o-intencional"><i class="fa fa-check"></i><b>6.3.2</b> Muestreo de juicio o intencional</a></li>
-<li class="chapter" data-level="6.3.3" data-path="obtención-de-la-muestra.html"><a href="obtención-de-la-muestra.html#muestreo-autoelegido"><i class="fa fa-check"></i><b>6.3.3</b> Muestreo autoelegido</a></li>
+<li class="chapter" data-level="6.3.1" data-path="obtencion-de-la-muestra.html"><a href="obtencion-de-la-muestra.html#muestreo-por-cuotas"><i class="fa fa-check"></i><b>6.3.1</b> Muestreo por cuotas</a></li>
+<li class="chapter" data-level="6.3.2" data-path="obtencion-de-la-muestra.html"><a href="obtencion-de-la-muestra.html#muestreo-de-juicio-o-intencional"><i class="fa fa-check"></i><b>6.3.2</b> Muestreo de juicio o intencional</a></li>
+<li class="chapter" data-level="6.3.3" data-path="obtencion-de-la-muestra.html"><a href="obtencion-de-la-muestra.html#muestreo-autoelegido"><i class="fa fa-check"></i><b>6.3.3</b> Muestreo autoelegido</a></li>
 <li class="chapter" data-level="6.3.4" data-path="06-capitulo5.html"><a href="#muestreo-accidental-o-seg%C3%BAn-disponibilidad"><i class="fa fa-check"></i><b>6.3.4</b> Muestreo accidental o según disponibilidad</a></li>
-<li class="chapter" data-level="6.3.5" data-path="obtención-de-la-muestra.html"><a href="obtención-de-la-muestra.html#muestreo-bola-de-nieve"><i class="fa fa-check"></i><b>6.3.5</b> Muestreo bola de nieve</a></li>
+<li class="chapter" data-level="6.3.5" data-path="obtencion-de-la-muestra.html"><a href="obtencion-de-la-muestra.html#muestreo-bola-de-nieve"><i class="fa fa-check"></i><b>6.3.5</b> Muestreo bola de nieve</a></li>
 </ul></li>
-<li class="chapter" data-level="6.4" data-path="obtención-de-la-muestra.html"><a href="obtención-de-la-muestra.html#hacerlo-en-r-5"><i class="fa fa-check"></i><b>6.4</b> Hacerlo en R</a>
+<li class="chapter" data-level="6.4" data-path="obtencion-de-la-muestra.html"><a href="obtencion-de-la-muestra.html#hacerlo-en-r-5"><i class="fa fa-check"></i><b>6.4</b> Hacerlo en R</a>
 <ul>
-<li class="chapter" data-level="6.4.1" data-path="obtención-de-la-muestra.html"><a href="obtención-de-la-muestra.html#aleatorio-simple"><i class="fa fa-check"></i><b>6.4.1</b> Aleatorio simple</a></li>
-<li class="chapter" data-level="6.4.2" data-path="obtención-de-la-muestra.html"><a href="obtención-de-la-muestra.html#estratificado"><i class="fa fa-check"></i><b>6.4.2</b> Estratificado</a></li>
+<li class="chapter" data-level="6.4.1" data-path="obtencion-de-la-muestra.html"><a href="obtencion-de-la-muestra.html#aleatorio-simple"><i class="fa fa-check"></i><b>6.4.1</b> Aleatorio simple</a></li>
+<li class="chapter" data-level="6.4.2" data-path="obtencion-de-la-muestra.html"><a href="obtencion-de-la-muestra.html#estratificado"><i class="fa fa-check"></i><b>6.4.2</b> Estratificado</a></li>
 </ul></li>
 </ul></li>
 <li class="chapter" data-level="7" data-path="probabilidad-los-fundamentos.html"><a href="probabilidad-los-fundamentos.html"><i class="fa fa-check"></i><b>7</b> Probabilidad: los fundamentos</a>
@@ -413,6 +415,7 @@ div.csl-indent {
 <li class="chapter" data-level="9.5" data-path="distribuciones-en-el-muestreo.html"><a href="distribuciones-en-el-muestreo.html#hacerlo-en-r-7"><i class="fa fa-check"></i><b>9.5</b> Hacerlo en R</a></li>
 </ul></li>
 <li class="part"><span><b>III Estadística inferencial</b></span></li>
+<li class="chapter" data-level="" data-path=""><a href="#estad%C3%ADstica-inferencial"><i class="fa fa-check"></i>Estadística inferencial</a></li>
 <li class="chapter" data-level="10" data-path="06-capitulo5.html"><a href="#estimaci%C3%B3n-por-intervalo"><i class="fa fa-check"></i><b>10</b> Estimación por intervalo</a>
 <ul>
 <li class="chapter" data-level="10.1" data-path="06-capitulo5.html"><a href="#estimaci%C3%B3n-puntual"><i class="fa fa-check"></i><b>10.1</b> Estimación puntual</a></li>
@@ -437,45 +440,45 @@ div.csl-indent {
 <li class="chapter" data-level="10.7.3" data-path="estimación-por-intervalo.html"><a href="estimación-por-intervalo.html#cobertura"><i class="fa fa-check"></i><b>10.7.3</b> Cobertura</a></li>
 </ul></li>
 </ul></li>
-<li class="chapter" data-level="11" data-path="06-capitulo5.html"><a href="#prueba-de-hip%C3%B3tesis-la-l%C3%B3gica"><i class="fa fa-check"></i><b>11</b> Prueba de hipótesis: la lógica</a>
+<li class="chapter" data-level="11" data-path="prueba-de-hipotesis-la-logica.html"><a href="prueba-de-hipotesis-la-logica.html"><i class="fa fa-check"></i><b>11</b> Prueba de hipótesis: la lógica</a>
 <ul>
 <li class="chapter" data-level="11.1" data-path="06-capitulo5.html"><a href="#el-razonamiento-de-la-prueba-de-hip%C3%B3tesis"><i class="fa fa-check"></i><b>11.1</b> El razonamiento de la prueba de hipótesis</a></li>
-<li class="chapter" data-level="11.2" data-path="prueba-de-hipótesis-la-lógica.html"><a href="prueba-de-hipótesis-la-lógica.html"><i class="fa fa-check"></i><b>11.2</b> Prueba sobre la media</a>
+<li class="chapter" data-level="11.2" data-path="prueba-de-hipotesis-la-logica.html"><a href="prueba-de-hipotesis-la-logica.html#prueba-sobre-la-media"><i class="fa fa-check"></i><b>11.2</b> Prueba sobre la media</a>
 <ul>
 <li class="chapter" data-level="11.2.1" data-path="06-capitulo5.html"><a href="#la-toma-de-decisi%C3%B3n"><i class="fa fa-check"></i><b>11.2.1</b> La toma de decisión</a></li>
 <li class="chapter" data-level="11.2.2" data-path="06-capitulo5.html"><a href="#los-puntos-cr%C3%ADticos-en-t%C3%A9rminos-del-estimador"><i class="fa fa-check"></i><b>11.2.2</b> Los puntos críticos en términos del estimador</a></li>
-<li class="chapter" data-level="11.2.3" data-path="prueba-de-hipótesis-la-lógica.html"><a href="prueba-de-hipótesis-la-lógica.html#pruebas-unilaterales"><i class="fa fa-check"></i><b>11.2.3</b> Pruebas unilaterales</a></li>
+<li class="chapter" data-level="11.2.3" data-path="prueba-de-hipotesis-la-logica.html"><a href="prueba-de-hipotesis-la-logica.html#pruebas-unilaterales"><i class="fa fa-check"></i><b>11.2.3</b> Pruebas unilaterales</a></li>
 <li class="chapter" data-level="11.2.4" data-path="06-capitulo5.html"><a href="#otros-ejemplos-de-prueba-de-hip%C3%B3tesis-sobre-la-media"><i class="fa fa-check"></i><b>11.2.4</b> Otros ejemplos de prueba de hipótesis sobre la media</a></li>
 </ul></li>
 <li class="chapter" data-level="11.3" data-path="06-capitulo5.html"><a href="#prueba-sobre-la-proporci%C3%B3n"><i class="fa fa-check"></i><b>11.3</b> Prueba sobre la proporción</a></li>
 <li class="chapter" data-level="11.4" data-path="06-capitulo5.html"><a href="#tipos-de-error-en-las-pruebas-de-hip%C3%B3tesis"><i class="fa fa-check"></i><b>11.4</b> Tipos de error en las pruebas de hipótesis</a></li>
-<li class="chapter" data-level="11.5" data-path="prueba-de-hipótesis-la-lógica.html"><a href="prueba-de-hipótesis-la-lógica.html#etii-mu-alpha-y-n"><i class="fa fa-check"></i><b>11.5</b> <em>ETII:</em> <span class="math inline">\(\mu\)</span>, <span class="math inline">\(\alpha\)</span> y <span class="math inline">\(n\)</span></a>
+<li class="chapter" data-level="11.5" data-path="prueba-de-hipotesis-la-logica.html"><a href="prueba-de-hipotesis-la-logica.html#etii-mu-alpha-y-n"><i class="fa fa-check"></i><b>11.5</b> <em>ETII:</em> <span class="math inline">\(\mu\)</span>, <span class="math inline">\(\alpha\)</span> y <span class="math inline">\(n\)</span></a>
 <ul>
-<li class="chapter" data-level="11.5.1" data-path="prueba-de-hipótesis-la-lógica.html"><a href="prueba-de-hipótesis-la-lógica.html#curva-de-potencia"><i class="fa fa-check"></i><b>11.5.1</b> Curva de potencia</a></li>
+<li class="chapter" data-level="11.5.1" data-path="prueba-de-hipotesis-la-logica.html"><a href="prueba-de-hipotesis-la-logica.html#curva-de-potencia"><i class="fa fa-check"></i><b>11.5.1</b> Curva de potencia</a></li>
 <li class="chapter" data-level="11.5.2" data-path="06-capitulo5.html"><a href="#significaci%C3%B3n-estad%C3%ADstica-y-valor-p"><i class="fa fa-check"></i><b>11.5.2</b> Significación estadística y valor <span class="math inline">\(p\)</span></a></li>
 </ul></li>
 <li class="chapter" data-level="11.6" data-path="06-capitulo5.html"><a href="#muestras-peque%C3%B1as-y-pruebas-t"><i class="fa fa-check"></i><b>11.6</b> Muestras pequeñas y pruebas <span class="math inline">\(t\)</span></a></li>
-<li class="chapter" data-level="11.7" data-path="prueba-de-hipótesis-la-lógica.html"><a href="prueba-de-hipótesis-la-lógica.html#hacerlo-en-r-9"><i class="fa fa-check"></i><b>11.7</b> Hacerlo en R</a>
+<li class="chapter" data-level="11.7" data-path="prueba-de-hipotesis-la-logica.html"><a href="prueba-de-hipotesis-la-logica.html#hacerlo-en-r-9"><i class="fa fa-check"></i><b>11.7</b> Hacerlo en R</a>
 <ul>
-<li class="chapter" data-level="11.7.1" data-path="prueba-de-hipótesis-la-lógica.html"><a href="prueba-de-hipótesis-la-lógica.html#prueba-sobre-la-media-1"><i class="fa fa-check"></i><b>11.7.1</b> Prueba sobre la media</a></li>
+<li class="chapter" data-level="11.7.1" data-path="prueba-de-hipotesis-la-logica.html"><a href="prueba-de-hipotesis-la-logica.html#prueba-sobre-la-media-1"><i class="fa fa-check"></i><b>11.7.1</b> Prueba sobre la media</a></li>
 <li class="chapter" data-level="11.7.2" data-path="06-capitulo5.html"><a href="#prueba-sobre-la-proporci%C3%B3n-1"><i class="fa fa-check"></i><b>11.7.2</b> Prueba sobre la proporción</a></li>
 </ul></li>
-<li class="chapter" data-level="11.8" data-path="prueba-de-hipótesis-la-lógica.html"><a href="prueba-de-hipótesis-la-lógica.html#resumen-de-pruebas-sobre-una-muestra"><i class="fa fa-check"></i><b>11.8</b> Resumen de pruebas sobre una muestra</a></li>
+<li class="chapter" data-level="11.8" data-path="prueba-de-hipotesis-la-logica.html"><a href="prueba-de-hipotesis-la-logica.html#resumen-de-pruebas-sobre-una-muestra"><i class="fa fa-check"></i><b>11.8</b> Resumen de pruebas sobre una muestra</a></li>
 </ul></li>
-<li class="chapter" data-level="12" data-path="06-capitulo5.html"><a href="#prueba-de-hip%C3%B3tesis-las-aplicaciones"><i class="fa fa-check"></i><b>12</b> Prueba de hipótesis: las aplicaciones</a>
+<li class="chapter" data-level="12" data-path="prueba-de-hipotesis-las-aplicaciones.html"><a href="prueba-de-hipotesis-las-aplicaciones.html"><i class="fa fa-check"></i><b>12</b> Prueba de hipótesis: las aplicaciones</a>
 <ul>
-<li class="chapter" data-level="12.1" data-path="prueba-de-hipótesis-las-aplicaciones.html"><a href="prueba-de-hipótesis-las-aplicaciones.html"><i class="fa fa-check"></i><b>12.1</b> Muestras independientes</a>
+<li class="chapter" data-level="12.1" data-path="prueba-de-hipotesis-las-aplicaciones.html"><a href="prueba-de-hipotesis-las-aplicaciones.html#muestras-independientes"><i class="fa fa-check"></i><b>12.1</b> Muestras independientes</a>
 <ul>
-<li class="chapter" data-level="12.1.1" data-path="prueba-de-hipótesis-las-aplicaciones.html"><a href="prueba-de-hipótesis-las-aplicaciones.html#prueba-de-diferencia-de-medias"><i class="fa fa-check"></i><b>12.1.1</b> Prueba de diferencia de medias</a></li>
-<li class="chapter" data-level="12.1.2" data-path="prueba-de-hipótesis-las-aplicaciones.html"><a href="prueba-de-hipótesis-las-aplicaciones.html#muestras-apareadas"><i class="fa fa-check"></i><b>12.1.2</b> Muestras apareadas</a></li>
-<li class="chapter" data-level="12.1.3" data-path="prueba-de-hipótesis-las-aplicaciones.html"><a href="prueba-de-hipótesis-las-aplicaciones.html#coeficiente-r-de-pearson"><i class="fa fa-check"></i><b>12.1.3</b> Coeficiente r de Pearson</a></li>
+<li class="chapter" data-level="12.1.1" data-path="prueba-de-hipotesis-las-aplicaciones.html"><a href="prueba-de-hipotesis-las-aplicaciones.html#prueba-de-diferencia-de-medias"><i class="fa fa-check"></i><b>12.1.1</b> Prueba de diferencia de medias</a></li>
+<li class="chapter" data-level="12.1.2" data-path="prueba-de-hipotesis-las-aplicaciones.html"><a href="prueba-de-hipotesis-las-aplicaciones.html#muestras-apareadas"><i class="fa fa-check"></i><b>12.1.2</b> Muestras apareadas</a></li>
+<li class="chapter" data-level="12.1.3" data-path="prueba-de-hipotesis-las-aplicaciones.html"><a href="prueba-de-hipotesis-las-aplicaciones.html#coeficiente-r-de-pearson"><i class="fa fa-check"></i><b>12.1.3</b> Coeficiente r de Pearson</a></li>
 </ul></li>
-<li class="chapter" data-level="12.2" data-path="prueba-de-hipótesis-las-aplicaciones.html"><a href="prueba-de-hipótesis-las-aplicaciones.html#hacerlo-en-r-10"><i class="fa fa-check"></i><b>12.2</b> Hacerlo en R</a>
+<li class="chapter" data-level="12.2" data-path="prueba-de-hipotesis-las-aplicaciones.html"><a href="prueba-de-hipotesis-las-aplicaciones.html#hacerlo-en-r-10"><i class="fa fa-check"></i><b>12.2</b> Hacerlo en R</a>
 <ul>
-<li class="chapter" data-level="12.2.1" data-path="prueba-de-hipótesis-las-aplicaciones.html"><a href="prueba-de-hipótesis-las-aplicaciones.html#ejemplo-1."><i class="fa fa-check"></i><b>12.2.1</b> Ejemplo 1.</a></li>
-<li class="chapter" data-level="12.2.2" data-path="prueba-de-hipótesis-las-aplicaciones.html"><a href="prueba-de-hipótesis-las-aplicaciones.html#ejemplo-2."><i class="fa fa-check"></i><b>12.2.2</b> Ejemplo 2.</a></li>
+<li class="chapter" data-level="12.2.1" data-path="prueba-de-hipotesis-las-aplicaciones.html"><a href="prueba-de-hipotesis-las-aplicaciones.html#ejemplo-1."><i class="fa fa-check"></i><b>12.2.1</b> Ejemplo 1.</a></li>
+<li class="chapter" data-level="12.2.2" data-path="prueba-de-hipotesis-las-aplicaciones.html"><a href="prueba-de-hipotesis-las-aplicaciones.html#ejemplo-2."><i class="fa fa-check"></i><b>12.2.2</b> Ejemplo 2.</a></li>
 <li class="chapter" data-level="12.2.3" data-path="06-capitulo5.html"><a href="#aplicaci%C3%B3n-a-los-datos-de-poblaci%C3%B3n-adulta-mayor"><i class="fa fa-check"></i><b>12.2.3</b> Aplicación a los datos de Población Adulta Mayor</a></li>
-<li class="chapter" data-level="12.2.4" data-path="prueba-de-hipótesis-las-aplicaciones.html"><a href="prueba-de-hipótesis-las-aplicaciones.html#prueba-apareada"><i class="fa fa-check"></i><b>12.2.4</b> Prueba apareada</a></li>
+<li class="chapter" data-level="12.2.4" data-path="prueba-de-hipotesis-las-aplicaciones.html"><a href="prueba-de-hipotesis-las-aplicaciones.html#prueba-apareada"><i class="fa fa-check"></i><b>12.2.4</b> Prueba apareada</a></li>
 <li class="chapter" data-level="12.2.5" data-path="06-capitulo5.html"><a href="#coeficiente-de-correlaci%C3%B3n"><i class="fa fa-check"></i><b>12.2.5</b> Coeficiente de correlación</a></li>
 </ul></li>
 </ul></li>
@@ -544,7 +547,7 @@ métricas).</p>
 <h2><span class="header-section-number">5.1</span> Relaciones entre variables vs. comparación de grupos<a href="#relaciones-entre-variables-vs.-comparaci%C3%B3n-de-grupos" class="anchor-section" aria-label="Anchor link to header"></a></h2>
 <p>Según el contexto en que se aplique y también según el modo en que se formulan las preguntas, los resultados de los procedimientos estadísticos que veremos a continuación pueden interpretarse de diferente manera. Tomemos como ejemplo el caso que interese observar la relación del tipo de violencia<a href="#fn26" class="footnote-ref" id="fnref26"><sup>26</sup></a> con el lugar donde sucede, que se analizará más adelante. Aunque son estadísticamente equivalentes, no es lo mismo preguntar si “el lugar incide sobre el tipo de violencia”, o si “el tipo de violencia difiere según el lugar”. Aquí es más pertinente el planteo del problema como una comparación de grupos (que quedan definidos por los diferentes lugares) antes que como una relación entre variables. Lo mismo pasa cuando se comparan los resultados de un examen entre quienes cursan por la tarde o la mañana. Cuando hay control de variables, como en el diseño experimental o en la evaluación de impacto, el paralelismo entre las dos lecturas es más cercano. Así, preguntar si un grupo de deportistas que recibió un suplemento en su dieta, tiene mejor rendimiento que uno que no lo recibió (planteo en términos de comparación de grupos), equivale a preguntar si el suplemento dietario incide sobre el rendimiento (planteo en términos de relación entre variables). Las operaciones estadísticas que responden a las dos preguntas son las mismas, pero según el caso, una manera de formular el problema puede ser más adecuada que otra, así como la lectura del resultado.<br />
 Por ejemplo, cuando se busca evaluar el impacto de una política pública dirigida a reducir enfermedades parasitarias en menores de edad, una estrategia consiste en comparar la prevalencia de esas enfermedades entre población que fue destinataria de esa política, y población que no lo fue. Esta prevalencia es la “variable de salida” o “de respuesta” y es aquello sobre lo cual la política pretende impactar. La pregunta por la diferencia entre los dos grupos equivale a indagar sobre el efecto de la intervención.<br />
-La investigación social apela continuamente a las comparaciones: el pasado y el presente, mujeres y varones, sociedades industriales y agrarias <span class="citation">(<a href="#ref-Pescosolido1983">Pescosolido and Kelley 1983</a>)</span>, grupos minoritarios y población general, por eso es necesario contar con herramientas que permitan analizar la manera en que suceden estas diferencias y las relaciones entre variables que se asocian a ellas.</p>
+La investigación social apela continuamente a las comparaciones: el pasado y el presente, mujeres y varones, sociedades industriales y agrarias <span class="citation">(<a href="#ref-Pescosolido1983">Pescosolido y Kelley 1983</a>)</span>, grupos minoritarios y población general, por eso es necesario contar con herramientas que permitan analizar la manera en que suceden estas diferencias y las relaciones entre variables que se asocian a ellas.</p>
 </div>
 <div id="variables-nominales" class="section level2 hasAnchor" number="5.2">
 <h2><span class="header-section-number">5.2</span> Variables nominales<a href="relación-entre-variables-el-análisis.html#variables-nominales" class="anchor-section" aria-label="Anchor link to header"></a></h2>
@@ -1011,7 +1014,7 @@ el nivel 4 (secundario incompleto), al que asignamos el rango siguiente:
 (primario completo) al que le toca rango 8.<br />
 Resumiendo entonces, la transformación de los valores de las variables
 en rangos resulta así:</p>
-<table class="table" style="margin-left: auto; margin-right: auto;">
+<table class="table" style="color: black; margin-left: auto; margin-right: auto;">
 <caption>
 <span id="tab:unnamed-chunk-269">Tabla 5.6: </span><span id="tab:unnamed-chunk-269">Tabla 5.7: </span>Transformación de las categorías de la variable a rangos
 </caption>
@@ -1664,7 +1667,7 @@ Figura 5.3: Diagrama de dispersión de los años de escolarización y la edad a 
 <p>En el que la tendencia <em>lineal</em> es más clara, por lo que resulta más
 definido el efecto de la escolarización sobre la edad a la que se
 produce la primera unión. Aquí, la nube de puntos está más aplanada que en el ejemplo anterior; en efecto, en el gráfico <a href="relación-entre-variables-el-análisis.html#fig:dispDebil">5.2</a> la nube de puntos tiene forma más circular que en el <a href="relación-entre-variables-el-análisis.html#fig:dispInt">5.3</a>, donde es más elíptica.<br />
-El ejemplo que hemos mostrado hasta aquí corresponde a una relación directa: más años de escolarización parecen asociarse con edades más tardías para la primera unión. De manera equivalente pueden representarse relaciones inversas. Consideremos el caso de la ansiedad frente a los exámenes y la calificación que se obtiene. En un estudio realizado por el Laboratorio de Evaluación Psicológica y Educativa (LEPE, Facultad de Psicología UNC, <span class="citation">Furlan, Ferrero, and Gallart (<a href="#ref-furlan2014">2014</a>)</span>) se observó que a mayor puntaje en una prueba de ansiedad ante los exámenes, menor rendimiento académico, por lo que la relación entre las variables es inversa.<br />
+El ejemplo que hemos mostrado hasta aquí corresponde a una relación directa: más años de escolarización parecen asociarse con edades más tardías para la primera unión. De manera equivalente pueden representarse relaciones inversas. Consideremos el caso de la ansiedad frente a los exámenes y la calificación que se obtiene. En un estudio realizado por el Laboratorio de Evaluación Psicológica y Educativa (LEPE, Facultad de Psicología UNC, <span class="citation">Furlan et al. (<a href="#ref-furlan2014">2014</a>)</span>) se observó que a mayor puntaje en una prueba de ansiedad ante los exámenes, menor rendimiento académico, por lo que la relación entre las variables es inversa.<br />
 Los esquemas de la figura <a href="relación-entre-variables-el-análisis.html#fig:comparanubes">5.4</a> muestran el achatamiento de la nube de puntos según la relación sea más fuerte o más débil y según sea directa o inversa.</p>
 <div class="figure"><span style="display:block;" id="fig:comparanubes"></span>
 <img src="EstadisticaParaCienciasSocialesConR_files/figure-html/comparanubes-1.svg" alt="Comparación de la forma de las nubes de puntos según la intensidad de la relación" width="672" />
@@ -1703,7 +1706,7 @@ lograr relaciones lineales.</p>
 (ambas medidas a nivel intervalar o proporcional) calcularemos un
 coeficiente comparable a los que hemos visto hasta aquí, que tendrá una
 interpretación similar a la del coeficiente de correlación por rangos de
-Spearman. Este coeficiente se llama <strong>coeficiente de correlación r de Pearson</strong>, fue presentado por <span class="citation">Pearson and Galton (<a href="#ref-pearson1895">1895</a>)</span>, pero antes ya había sido mencionado por <span class="citation">Galton (<a href="#ref-galton1877">1877</a>)</span>, es uno de los de mayor utilización cuando las variables que
+Spearman. Este coeficiente se llama <strong>coeficiente de correlación r de Pearson</strong>, fue presentado por <span class="citation">Pearson y Galton (<a href="#ref-pearson1895">1895</a>)</span>, pero antes ya había sido mencionado por <span class="citation">Galton (<a href="#ref-galton1877">1877</a>)</span>, es uno de los de mayor utilización cuando las variables que
 se analizan alcanzan el nivel de medición que autoriza su cálculo. Este
 coeficiente va a medir qué tan bien se puede aproximar el conjunto de
 puntos con una función lineal y va a depender de lo que antes llamamos
@@ -1834,7 +1837,7 @@ grupo. La transformación a puntaje <em>z</em> se obtiene como vimos antes:</p>
 <p><span class="math display">\[z_{x_{1}} = \frac{46 - 47.7}{11.44} = - 0.15\]</span></p>
 <p><span class="math display">\[z_{y_{1}} = \frac{7 - 5.3}{3.09} = 0.55\]</span></p>
 <p>Y del mismo modo para cada uno de los sujetos observados, para obtener la siguiente tabla:</p>
-<table class="table" style="margin-left: auto; margin-right: auto;">
+<table class="table" style="color: black; margin-left: auto; margin-right: auto;">
 <thead>
 <tr>
 <th style="text-align:center;">
@@ -2244,7 +2247,7 @@ distribución normal, que se verá más adelante<a href="#fn31" class="footnote-
 <div id="resumen-de-coeficientes-de-asociación" class="section level2 hasAnchor" number="5.7">
 <h2><span class="header-section-number">5.7</span> Resumen de coeficientes de asociación<a href="#resumen-de-coeficientes-de-asociaci%C3%B3n" class="anchor-section" aria-label="Anchor link to header"></a></h2>
 <!-- a este cuadro hay que arreglarlo, no está muy mal, pero las columnas están mal definidas-->
-<table class="table table-striped table-hover" style="margin-left: auto; margin-right: auto;">
+<table class="table table-striped table-hover" style="color: black; margin-left: auto; margin-right: auto;">
 <thead>
 <tr>
 <th style="text-align:left;">
@@ -2394,7 +2397,7 @@ La matriz permite advertir patrones de asociación entre variables, es decir cu�
 </ul>
 Los coeficientes de correlación de cada par de variables son los siguientes:<br />
 
-<table class="table" style="margin-left: auto; margin-right: auto;">
+<table class="table" style="color: black; margin-left: auto; margin-right: auto;">
 <thead>
 <tr>
 <th style="text-align:left;">
@@ -3459,7 +3462,7 @@ Como con el cuarteto de Anscombe, los gráficos aportan una visión muy diferent
 
 
 
-<p>Hasta aquí hemos trabajado sobre datos que han sido observados; pudo haberse tratado de datos de una encuesta o un relevamiento que hayamos realizado o bien que nos haya provisto alguna fuente de buena calidad: conjunto de hogares encuestados por la EPH, lista de de personas afiliadas a un partido político, registros de una institución educativa, historias clínicas de un hospital, etc. Se trata de información realmente recopilada, que ha sido obtenida por observación a través de algún instrumento de recolección de datos o registrada oficialmente. Por el contrario, en los capítulos que siguen nos ocuparemos de lo que <em>no</em> ha sido observado, haremos <em>inferencias</em> para sacar conclusiones acerca de lo que no hemos visto. Partiremos de la información que provee una muestra y con ello generalizaremos a un conjunto mayor. Como resultado de ello buscaremos dar respuesta a preguntas como las siguientes:</p>
+<p>Hasta aquí hemos trabajado sobre datos que han sido observados; pudo haberse tratado de datos de una encuesta o un relevamiento que hayamos realizado o bien que nos haya provisto alguna fuente de buena calidad: conjunto de hogares encuestados por la EPH, lista de personas afiliadas a un partido político, registros de una institución educativa, historias clínicas de un hospital, etc. Se trata de información realmente recopilada, que ha sido obtenida por observación a través de algún instrumento de recolección de datos o registrada oficialmente. Por el contrario, en los capítulos que siguen nos ocuparemos de lo que <em>no</em> ha sido observado, haremos <em>inferencias</em> para sacar conclusiones acerca de lo que no hemos visto. Partiremos de la información que provee una muestra y con ello generalizaremos a un conjunto mayor. Como resultado de ello buscaremos dar respuesta a preguntas como las siguientes:</p>
 <ul>
 <li><p>Si en varias escuelas primarias se ven más dificultades en el aprendizaje de Matemática que de Lengua, ¿será esta observación válida para las escuelas primarias?</p></li>
 <li><p>Si un nuevo medicamento tiene efecto en un grupo de pacientes sobre quienes se experimenta, ¿bajo qué condiciones podemos saber si también tendrá efecto en la población general de pacientes?</p></li>
@@ -3480,33 +3483,33 @@ Como con el cuarteto de Anscombe, los gráficos aportan una visión muy diferent
 <p>Los capítulos que vienen a continuación ofrecen las bases para ingresar a la <em>Estadística Inferencial</em>, son cuatro capítulos de articulación que fundamentan los procedimientos de inferencia.</p>
 </div>
 <h3>References</h3>
-<div id="refs" class="references csl-bib-body hanging-indent" entry-spacing="0">
+<div id="refs" class="references csl-bib-body hanging-indent">
 <div id="ref-Cohen1988" class="csl-entry">
-Cohen, Jacob. 1988. <em><span class="nocase">Statistical Power Analysis for the Behavioral Sciences (2nd Edition)</span></em>. Lawrence Erlbaum Associates.
+Cohen, Jacob. 1988. <em><span>Statistical Power Analysis for the Behavioral Sciences (2nd Edition)</span></em>. Lawrence Erlbaum Associates.
 </div>
 <div id="ref-furlan2014" class="csl-entry">
-Furlan, Luis Alberto, María José Ferrero, and Gabriela Gallart. 2014. <span>“Ansiedad Ante Los Exámenes, Procrastinación y Síntomas Mentales En Estudiantes de La Universidad Nacional de Córdoba.”</span> <em>Revista Argentina de Ciencias Del Comportamiento</em>. <a href="https://www.redalyc.org/articulo.oa?id=333432764005%20">https://www.redalyc.org/articulo.oa?id=333432764005 </a>.
+Furlan, Luis Alberto, María José Ferrero, y Gabriela Gallart. 2014. <span>«Ansiedad ante los exámenes, procrastinación y síntomas mentales en estudiantes de la Universidad Nacional de Córdoba»</span>. <em>Revista Argentina de Ciencias del Comportamiento</em>. <a href="https://www.redalyc.org/articulo.oa?id=333432764005%20">https://www.redalyc.org/articulo.oa?id=333432764005 </a>.
 </div>
 <div id="ref-galton1877" class="csl-entry">
-Galton, Francis. 1877. <span>“<span class="nocase">Typical laws of heredity</span>.”</span> <em>Nature</em> 15. <a href="http://galton.org/bib/JournalItem.aspx%7B\_%7Daction=view%7B\_%7Did=61">http://galton.org/bib/JournalItem.aspx{\_}action=view{\_}id=61</a>.
+Galton, Francis. 1877. <span>«<span>Typical laws of heredity</span>»</span>. <em>Nature</em> 15. <a href="http://galton.org/bib/JournalItem.aspx%7B\_%7Daction=view%7B\_%7Did=61">http://galton.org/bib/JournalItem.aspx{\_}action=view{\_}id=61</a>.
 </div>
 <div id="ref-hacking_2006" class="csl-entry">
-Hacking, Ian. 2006. <em>The Emergence of Probability: A Philosophical Study of Early Ideas about Probability, Induction and Statistical Inference</em>. 2nd ed. Cambridge University Press. <a href="https://doi.org/10.1017/CBO9780511817557">https://doi.org/10.1017/CBO9780511817557</a>.
+Hacking, Ian. 2006. <em>The Emergence of Probability: A Philosophical Study of Early Ideas about Probability, Induction and Statistical Inference</em>. 2.ª ed. Cambridge University Press. <a href="https://doi.org/10.1017/CBO9780511817557">https://doi.org/10.1017/CBO9780511817557</a>.
 </div>
 <div id="ref-Locke2018" class="csl-entry">
-Locke, Steph. 2018. <span>“<span class="nocase">The Datasaurus data package</span>.”</span> <a href="https://cran.r-project.org/web/packages/datasauRus/vignettes/Datasaurus.html">https://cran.r-project.org/web/packages/datasauRus/vignettes/Datasaurus.html</a>.
+Locke, Steph. 2018. <em><span>The Datasaurus data package</span></em>. <a href="https://cran.r-project.org/web/packages/datasauRus/vignettes/Datasaurus.html">https://cran.r-project.org/web/packages/datasauRus/vignettes/Datasaurus.html</a>.
 </div>
 <div id="ref-pearson1895" class="csl-entry">
-Pearson, Karl, and Francis Galton. 1895. <span>“VII. Note on Regression and Inheritance in the Case of Two Parents.”</span> <em>Proceedings of the Royal Society of London</em> 58 (347-352): 240–42. <a href="https://doi.org/10.1098/rspl.1895.0041">https://doi.org/10.1098/rspl.1895.0041</a>.
+Pearson, Karl, y Francis Galton. 1895. <span>«VII. Note on regression and inheritance in the case of two parents»</span>. <em>Proceedings of the Royal Society of London</em> 58 (347-352): 240-42. <a href="https://doi.org/10.1098/rspl.1895.0041">https://doi.org/10.1098/rspl.1895.0041</a>.
 </div>
 <div id="ref-Pescosolido1983" class="csl-entry">
-Pescosolido, Bernice A., and Jonathan Kelley. 1983. <span>“<span class="nocase">Confronting Sociological Theory With Data: Regression Analysis Goodman’s Log-Linear Models And Comparative Research</span>.”</span> <em>Sociology</em> 17 (3): 359–79. <a href="https://doi.org/10.2307/42852586">https://doi.org/10.2307/42852586</a>.
+Pescosolido, Bernice A., y Jonathan Kelley. 1983. <span>«<span>Confronting Sociological Theory With Data: Regression Analysis Goodman’s Log-Linear Models And Comparative Research</span>»</span>. <em>Sociology</em> 17 (3): 359-79. <a href="https://doi.org/10.2307/42852586">https://doi.org/10.2307/42852586</a>.
 </div>
 <div id="ref-Revelle2019" class="csl-entry">
-Revelle, William. 2019. <span>“<span class="nocase">psych: Procedures for Psychological, Psychometric, and Personality Research</span>.”</span> Evanston, Illinois: Northwestern University. <a href="https://cran.r-project.org/package=psych">https://cran.r-project.org/package=psych</a>.
+Revelle, William. 2019. <em><span>psych: Procedures for Psychological, Psychometric, and Personality Research</span></em>. Northwestern University. <a href="https://cran.r-project.org/package=psych">https://cran.r-project.org/package=psych</a>.
 </div>
 <div id="ref-Tufte1989" class="csl-entry">
-Tufte, Edward R. 1989. <em><span class="nocase">The Visual Display of Quantitative Information</span></em>. Graphics Press.
+Tufte, Edward R. 1989. <em><span>The Visual Display of Quantitative Information</span></em>. Graphics Press.
 </div>
 </div>
 <div class="footnotes">
@@ -3529,7 +3532,7 @@ Tufte, Edward R. 1989. <em><span class="nocase">The Visual Display of Quantitati
         </div>
       </div>
 <a href="relación-entre-variables-los-fundamentos.html" class="navigation navigation-prev " aria-label="Previous page"><i class="fa fa-angle-left"></i></a>
-<a href="obtención-de-la-muestra.html" class="navigation navigation-next " aria-label="Next page"><i class="fa fa-angle-right"></i></a>
+<a href="obtencion-de-la-muestra.html" class="navigation navigation-next " aria-label="Next page"><i class="fa fa-angle-right"></i></a>
     </div>
   </div>
 <script src="libs/gitbook-2.6.7/js/app.min.js"></script>

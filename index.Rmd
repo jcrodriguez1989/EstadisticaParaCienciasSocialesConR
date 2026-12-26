@@ -2,7 +2,10 @@
 title: "Un Recorrido por los Métodos Cuantitativos en Ciencias Sociales a bordo de R"
 author: "Eduardo Bologna"
 email: "eduardo.leon.bologna@unc.edu.ar"
-date: "`r format(Sys.time(), '%d %B, %Y')`"
+date: "`r format(Sys.Date(), '%d/%m/%Y')`"
+lang: es-AR
+description: "Manual de estadística para Ciencias Sociales con R: descripción de datos, muestreo, probabilidad, estimación y pruebas de hipótesis, con ejemplos y código."
+url: 'https://estadisticaparacienciassociales.netlify.app/'
 knit: "bookdown::render_book"
 documentclass: book
 link-citations: yes
@@ -27,7 +30,7 @@ knitr::include_graphics("imagenes/cover.jpg", dpi = NA)
 
 ---
 
-# Colaboradores  {.unnumbered}  
+# Colaboradores {#colaboradores .unnumbered}
 
 
 ### Comité Editorial  {.unnumbered}  
@@ -51,12 +54,12 @@ knitr::include_graphics("imagenes/cover.jpg", dpi = NA)
 ### Revisión de lenguaje incluyente  {.unnumbered}
 #### Melody del Rio  {.unnumbered}  
 
-# Presentación {.unnumbered}
+# Presentación {#presentacion .unnumbered}
 
 Este manual toma como punto de partida nuestro trabajo anterior _Métodos Estadísticos de Investigación_ [@bologna2018]. En lo didáctico, los cambios provienen de la experiencia acumulada luego de diez años de uso en carreras de Ciencias Sociales y Humanas de grado y posgrado. Los contenidos se han ajustado tomando en consideración el uso que se hace actualmente de la estadística en investigación social.  
 
 El respeto al uso de lenguaje incluyente ha tenido en cuenta la discusión actual en la Universidad Nacional de Córdoba y las sugerencias para la Separata del Manual de Estilo (en proceso de redacción, según RHCS-2019-1094-E-UNC-REC), que busca superar los usos sexistas, sin abandonar las reglas del sistema de la lengua castellana. Por razones técnicas, se ha debido apelar al uso de la letra *e* en reemplazo del masculino o femenino, en los nombres de variables o de matrices de datos.  
-En consideración al criterio de Ciencia Abierta, las bases y los scripts usados en el manual están disponibles en https://github.com/jcrodriguez1989/EstadisticaParaCienciasSocialesConR, por lo que es posible reproducir los ejemplos mostrados en el texto, a partir de los datos originales. Además, el manual está abierto al aporte de sugerencias por parte de lectores o docentes que opten por referenciarlo (enviando las sugerencias al repositorio de GitHub).  
+En consideración al criterio de Ciencia Abierta, las bases y los scripts usados en el manual están disponibles en https://github.com/ebologna/EstadisticaParaCienciasSocialesConR, por lo que es posible reproducir los ejemplos mostrados en el texto, a partir de los datos originales. Además, el manual está abierto al aporte de sugerencias por parte de lectores o docentes que opten por referenciarlo (enviando las sugerencias al repositorio de GitHub).  
 
 Los temas que el manual recorre se presentan a partir de nociones básicas, para ilustrar la continuidad que hay entre las formas corrientes de razonar y su formalización. Se pone el acento en tres aspectos del uso de las técnicas: i) la comprensión del razonamiento que las sostiene, ii) los supuestos que autorizan su uso, y iii) la lectura e interpretación de los resultados. Al final del curso, se espera que quienes hayan recorrido de este manual puedan decidir ante qué interrogantes corresponde aplicar cada procedimiento, bajo qué condiciones se puede apelar a él y cómo se lee el resultado. Así es como se usa la estadística en el desempeño profesional o en investigación. El software elegido para aplicar las técnicas es R [@R] en entorno RStudio [@RStudioTeam2018], por un conjunto de razones que se explicitan más adelante. 
 
@@ -74,7 +77,11 @@ El manual está organizado en tres partes que articulan los dos conjuntos de pro
 
   - Cada capítulo termina con un apartado llamado "Hacerlo en R" que muestra como pedir a R las operaciones que se han visto en ese capítulo. Estos apartados puede ser obviados en los cursos que no incluyan las aplicaciones informáticas entre sus objetivos, o bien reemplazados por otros, según el software de análisis de datos que se elija.
 
-# Introducción {.unnumbered}
+## Cómo citar este manual {#como-citar .unnumbered}
+
+Bologna, E. L. (2020). *Un recorrido por los métodos cuantitativos en Ciencias Sociales a bordo de R*. Córdoba. ISBN 978-987-86-4147-8. https://estadisticaparacienciassociales.netlify.app/
+
+# Introducción {#introduccion .unnumbered}
 
 Los procesos que involucran humanos, sean sociales, psicológicos, políticos, educativos, se caracterizan por su complejidad; es imposible predecir un resultado a partir del conocimiento de condiciones iniciales. Resultados electorales, reacciones de una persona en una situación dada, derroteros que sigue una protesta colectiva, a menudo discurren de modos que llamamos "impensados", haber conocido ciertos aspectos de estos procesos con antelación no nos habría permitido anticipar su devenir de manera exacta. Esto nos aleja de la ilusión determinística, o al menos de nuestra posibilidad de conocer una eventual determinación. Pero este rechazo al determinismo, no implica indeterminación. No es cierto que estemos en estado de ignorancia completa frente a la anticipación de procesos humanos, por el contrario, lo que tenemos es conocimiento parcial sobre algunos elementos que facilitan o hacen menos factibles ciertas consecuencias. Podemos aspirar a un conocimiento aproximado: entre el determinismo y la indeterminación, nuestro conocimiento se construye identificando condiciones bajo las cuales algunos hechos o procesos son más probables que otros. La manera formal de hacerlo es descomponiendo la diversidad en una parte que podemos explicar y otra que está fuera de nuestro alcance, llamamos variabilidad explicada a la primera y variabilidad aleatoria a la otra. La Estadística provee herramientas para trabajar con una forma de hacer investigación: el enfoque cuantitativo, que formula hipótesis sobre las explicaciones de hechos, fenómenos o procesos, observados y analiza cuán plausibles son, a la luz de los hechos. No permite alcanzar explicaciones completas, éstas siempre estarán afectadas por una componente de incertidumbre, propia de los procesos que involucran a seres humanos.
 
@@ -92,13 +99,13 @@ La Estadística tiene rol  importante en la construcción, validación e interpr
 
 Por último, y aunque no parezca obvio, la Estadística nos sirve en la vida diaria. El ejercicio de nuestros derechos ciudadanos necesita que podamos darnos cuenta de lo que nos dicen las mediciones de audiencia, las consultoras políticas, los laboratorios de medicamentos, los indicadores nutricionales de lo que comemos, las estadísticas oficiales (nivel de desempleo, pobreza, inflación), entre otras fuentes de información. ¿A quiénes consultaron para decidir que un programa de televisión se levanta y otro se sostiene? ¿Cómo se hacen las encuestas que indican quién va a ganar las elecciones? ¿Qué implica que una técnica anticonceptiva sea eficaz en el 99% de los casos? Somos nosotras/os quienes vemos la programación que se ofrece, quienes sufrimos los resultados de una elección de autoridades, quienes consumimos. Mucha de esa información usa estadísticas y hay parte del vocabulario que no es comprensible para todo el mundo pero que, por habernos habituado a escuchar, creemos conocer, ya que las palabras nos suenan familiares: el promedio, un porcentaje, que una diferencia sea significativa. Cada una de esas expresiones tiene un significado preciso; si no lo conocemos no podemos cuestionar las decisiones.
 
-Que no lo conozcamos, que muchos prefieran no conocerlo y que haya quienes operan para que la Matemática -y por extensión la Estadística-, sean de difícil acceso a los estudiantes, no es por azar, es funcional a un modo de producción que requiere que requiere que gran parte de la sociedad sea silenciada con argumentos que usan terminología críptica. Por esto, nuestra aspiración no se limita a transmitir un conjunto de técnicas de análisis de datos, sino a proveer herramientas que ayuden a mirar al mundo desde una posición más informada, y esperamos que eso implique también una posición más crítica y hasta quizás transformadora, que pueda poner en duda certezas establecidas.  
+Que no lo conozcamos, que muchos prefieran no conocerlo y que haya quienes operan para que la Matemática -y por extensión la Estadística-, sean de difícil acceso a los estudiantes, no es por azar, es funcional a un modo de producción que requiere que gran parte de la sociedad sea silenciada con argumentos que usan terminología críptica. Por esto, nuestra aspiración no se limita a transmitir un conjunto de técnicas de análisis de datos, sino a proveer herramientas que ayuden a mirar al mundo desde una posición más informada, y esperamos que eso implique también una posición más crítica y hasta quizás transformadora, que pueda poner en duda certezas establecidas.  
 
-# Antes de empezar {.unnumbered}
+# Antes de empezar {#antes-de-empezar .unnumbered}
 
 ## Materiales {.unnumbered}
 
-A lo largo del manual se usan datos para ejemplificar procedimientos. Algunos de ellos son ficticios y han sido construidos especialmente para ilustrar algún aspecto de una distribución o del resultado de una técnica. Sin embargo, la mayoría de los ejemplos están realizados a partir de datos reales, provenientes de bases de datos de libre disponibilidad que hemos elegido teniendo en cuenta los intereses de los púbicos a que nos dirigimos. Estas bases son las que se presentan a continuación, en el repositorio https://github.com/jcrodriguez1989/EstadisticaParaCienciasSocialesConR se encuentra una descripción más detallada, así como los cuestionarios, las bases de datos correspondientes y los manuales de códigos para poner en correspondencia los nombres de las variables dados en la base, con los aspectos que se indagan de las unidades (hogares o personas).
+A lo largo del manual se usan datos para ejemplificar procedimientos. Algunos de ellos son ficticios y han sido construidos especialmente para ilustrar algún aspecto de una distribución o del resultado de una técnica. Sin embargo, la mayoría de los ejemplos están realizados a partir de datos reales, provenientes de bases de datos de libre disponibilidad que hemos elegido teniendo en cuenta los intereses de los púbicos a que nos dirigimos. Estas bases son las que se presentan a continuación, en el repositorio https://github.com/ebologna/EstadisticaParaCienciasSocialesConR se encuentra una descripción más detallada, así como los cuestionarios, las bases de datos correspondientes y los manuales de códigos para poner en correspondencia los nombres de las variables dados en la base, con los aspectos que se indagan de las unidades (hogares o personas).
 
 ### Encuesta Permanente de Hogares   {.unnumbered}
 
@@ -182,7 +189,7 @@ No solo cuenta con los métodos estándar sino que, debido a que los principales
 
 Permite la reproducción de los análisis por parte de cualquiera que conozca el código que se aplicó, por lo que aporta una herramienta necesaria en los proyectos de ciencia abierta, en especial para la reproducibilidad de los resultados.
 
-Si no se cuenta con R instalado, es posible crear una cuenta en RStudio cloud (https://rstudio.cloud/) y trabajar con todos los archivos disponibles en la nube, sin necesidad de instalar localmente el software.  
+Si no se cuenta con R instalado, es posible crear una cuenta en Posit Cloud (https://posit.cloud/) y trabajar con todos los archivos disponibles en la nube, sin necesidad de instalar localmente el software.  
 
 Por estas razones, R es uno de los lenguajes de programación que más uso tiene y se está convirtiendo en la lingua franca del análisis de datos.
 
@@ -194,7 +201,7 @@ Una línea de tiempo sobre el desarrollo de R puede encontrar en https://blog.re
 
 En [http://cran.r-project.org](http://cran.r-project.org) "Download R for [Linux, Mac o Windows]", y luego "install R for the first time". Una vez descargado, se instala siguiendo las instrucciones de las pantallas, aceptando las opciones por defecto que se ofrecen. 
 
-Una vez que R está instalado, se debe sumar RStudio. El lugar de descarga es [http://www.rstudio.com/products/rstudio/download/](http://www.rstudio.com/products/rstudio/download/). Allí se elige la versión gratis (free version) de RStudio Desktop y se baja hasta encontrar el sistema operativo y la version que corresponda a nuestro equipo. Luego se ejecuta el instalador de RStudio y se eligen las opciones por defecto. Cuando esté ya instalado, se accede por medio de RStudio; si al instalar R se creó un acceso directo a R en el escritorio, se lo puede eliminar. Al abrir RStudio, R es detectado automáticamente y desde allí operaremos.
+Una vez que R está instalado, se debe sumar RStudio. El lugar de descarga es [https://posit.co/download/rstudio-desktop/](https://posit.co/download/rstudio-desktop/). Allí se elige la versión gratis (free version) de RStudio Desktop y se baja hasta encontrar el sistema operativo y la version que corresponda a nuestro equipo. Luego se ejecuta el instalador de RStudio y se eligen las opciones por defecto. Cuando esté ya instalado, se accede por medio de RStudio; si al instalar R se creó un acceso directo a R en el escritorio, se lo puede eliminar. Al abrir RStudio, R es detectado automáticamente y desde allí operaremos.
 
 ### Los componentes de RStudio {.unnumbered}
 
